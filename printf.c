@@ -1,0 +1,134 @@
+#include "main.h"
+#include <stdarg.h>
+#include <unistd.h>
+/**
+ *
+ *
+ *
+ *
+ *
+ */
+int print_string(va_list *arg)
+{
+	char *str;
+	int j;
+
+	str = va_arg(*arg, char *);
+	if (!str)
+	{
+		return (1);
+	}
+	for (j = 0; str[j] != '\0'; j++)
+	;
+	write(1, str, j);
+	return (j);
+}
+/**
+ *
+ *
+ */
+int print_digit(va_list *arg)
+{
+	int digit, c, a, j = 0;
+	long tmp, sem;
+	char num[11];
+
+	digit = va_arg(*arg, int);
+	tmp = digit;
+
+	if (tmp < 0)
+	{
+		tmp = tmp * -1;
+	}
+	sem = tmp;
+	c = 0;
+	if (tmp == 0)
+	{
+		c++;
+	}
+	while (tmp > 0)
+	{
+		tmp /= 10;
+		c++;
+	}
+	for (a = 0; a < c; a++)
+	{
+		num[a] = sem % 10 + '0';
+		sem /= 10;
+	}
+	if (digit < 0)
+	{
+		write(1, "-", 1);
+		j += 1;
+	}
+	for (a = c - 1; a >= 0; a--)
+	{
+		write(1, &num[a], 1);
+		j += 1;
+	}
+	return (j);
+}
+/**
+ * _printf - produces output according to a format.
+ * @format: is a character string.
+ * Return: the number of characters printed
+ */
+int _printf(const char *format, ...)
+{
+	int i, m = 0;
+	va_list arg;
+	char character;
+
+	if (!format)
+	{
+		return (1);
+	}
+	va_start(arg, format);
+	i = 0;
+	while (format[i] != '\0')
+	{
+		if (format[i] == '%')
+		{
+			i++;
+			if (format[i] != '\0')
+			{
+				switch (format[i])
+				{
+					case 's':
+					m += print_string(&arg);
+					break;
+					case 'c':
+					character = va_arg(arg, int);
+					write(1, &character, 1);
+					m++;
+					break;
+					case 'd':
+					case 'i':
+					m += print_digit(&arg);
+					break;
+					case '%':
+					write(1, "%", 1);
+					m++;
+					break;
+					default:
+					write(1, &format[i], 1);
+					break;
+				}
+			}
+			if (format[i] == '\0')
+			{
+				write(1, "%", 1);
+				m++;
+				break;
+			}
+		}
+		else
+		{
+			write(1, &format[i], 1);
+			m++;
+		}
+		i++;
+	}
+	va_end(arg);
+	return (m);
+}
