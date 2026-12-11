@@ -70,6 +70,50 @@ int print_digit(va_list *arg)
 	return (j);
 }
 /**
+ * handle_format - Handles format specifiers.
+ * @specifier: The format character.
+ * @arg: Pointer to the argument list.
+ *
+ * Return: Number of characters printed.
+ */
+int handle_format(char specifier, va_list *arg)
+{
+	int m = 0;
+	char character;
+
+	switch (specifier)
+	{
+	case 's':
+		m += print_string(arg);
+		break;
+	case 'c':
+		character = va_arg(*arg, int);
+		write(1, &character, 1);
+		m++;
+		break;
+	case 'd':
+	case 'i':
+		m += print_digit(arg);
+		break;
+	case '%':
+		write(1, "%", 1);
+		m++;
+		break;
+	default:
+		if (specifier != '\0')
+		{
+			write(1, "%", 1);
+			write(1, &specifier, 1);
+			m++;
+			m++;
+		}
+		else
+			return (-1);
+		break;
+	}
+	return (m);
+}
+/**
  * _printf - produces output according to a format.
  * @format: is a character string.
  * Return: the number of characters printed
@@ -78,7 +122,6 @@ int _printf(const char *format, ...)
 {
 	int i, m = 0;
 	va_list arg;
-	char character;
 
 	if (!format)
 	{
@@ -91,38 +134,7 @@ int _printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			i++;
-				switch (format[i])
-				{
-					case 's':
-					m += print_string(&arg);
-					break;
-					case 'c':
-					character = va_arg(arg, int);
-					write(1, &character, 1);
-					m++;
-					break;
-					case 'd':
-					case 'i':
-					m += print_digit(&arg);
-					break;
-					case '%':
-					write(1, "%", 1);
-					m++;
-					break;
-					default:
-					if (format[i] != '\0')
-					{
-						write(1, "%", 1);
-						write(1, &format[i], 1);
-						m++;
-						m++;
-					}
-					else
-					{
-						return (-1);
-					}
-					break;
-				}
+			m += handle_format(format[i], &arg);
 		}
 		else
 		{
