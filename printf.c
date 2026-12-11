@@ -135,6 +135,12 @@ int _printf(const char *format, ...)
 		{
 			i++;
 			m += handle_format(format[i], &arg);
+			if (m < 0)
+			{
+				va_end(arg);
+				return (-1);
+
+			}
 		}
 		else
 		{
