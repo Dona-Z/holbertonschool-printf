@@ -16,8 +16,8 @@ int print_string(va_list *arg)
 	str = va_arg(*arg, char *);
 	if (!str)
 	{
-		return (1);
-	}
+		str = "(null)";
+	}	
 	for (j = 0; str[j] != '\0'; j++)
 	;
 	write(1, str, j);
@@ -90,8 +90,6 @@ int _printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			i++;
-			if (format[i] != '\0')
-			{
 				switch (format[i])
 				{
 					case 's':
@@ -111,16 +109,20 @@ int _printf(const char *format, ...)
 					m++;
 					break;
 					default:
-					write(1, &format[i], 1);
+					if (format[i] != '\0')
+					{	
+						write(1, "%", 1);
+						write(1, &format[i], 1);
+						m++;
+						m++;
+					}
+					else
+					{
+						write(1, "%", 1);
+						m++;
+					}
 					break;
 				}
-			}
-			if (format[i] == '\0')
-			{
-				write(1, "%", 1);
-				m++;
-				break;
-			}
 		}
 		else
 		{
