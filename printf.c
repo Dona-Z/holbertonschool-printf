@@ -2,11 +2,10 @@
 #include <stdarg.h>
 #include <unistd.h>
 /**
+ * print_string - Prints a string.
+ * @arg: Pointer to the argument list.
  *
- *
- *
- *
- *
+ * Return: Number of characters printed.
  */
 int print_string(va_list *arg)
 {
@@ -17,15 +16,17 @@ int print_string(va_list *arg)
 	if (!str)
 	{
 		str = "(null)";
-	}	
+	}
 	for (j = 0; str[j] != '\0'; j++)
 	;
 	write(1, str, j);
 	return (j);
 }
 /**
+ * print_digit - Prints an integer.
+ * @arg: Pointer to the argument list.
  *
- *
+ * Return: Number of characters printed.
  */
 int print_digit(va_list *arg)
 {
@@ -110,7 +111,7 @@ int _printf(const char *format, ...)
 					break;
 					default:
 					if (format[i] != '\0')
-					{	
+					{
 						write(1, "%", 1);
 						write(1, &format[i], 1);
 						m++;
@@ -118,8 +119,7 @@ int _printf(const char *format, ...)
 					}
 					else
 					{
-						write(1, "%", 1);
-						m++;
+						return (-1);
 					}
 					break;
 				}
