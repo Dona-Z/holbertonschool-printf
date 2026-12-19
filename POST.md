@@ -1,4 +1,4 @@
-# AI Code Review of the printf Project: Output Buffering & Write Optimization
+# Beyond Code: A Critical Review of a C printf Implementation Using AI
 
 ## 1. Introduction
 
